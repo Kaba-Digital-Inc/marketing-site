@@ -6,7 +6,7 @@
     "not_found_handling": "404-page"
   },
   "routes": [
-    { "pattern": "kabadigitalinc.com", "custom_domain": true }
+    { "pattern": "kabadigitalinc.com/*", "zone_name": "kabadigitalinc.com" }
   ],
   "workers_dev": true,
   "preview_urls": true,
