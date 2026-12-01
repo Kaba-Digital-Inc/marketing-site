@@ -1,0 +1,115 @@
+---
+import Layout from "@/layouts/Layout.astro";
+import PageHero from "@/components/site/PageHero.astro";
+import FAQ from "@/components/site/FAQ.astro";
+import CTA from "@/components/site/CTA.astro";
+import { site } from "@/lib/site";
+
+const supports = [
+  [
+    "Running the labs",
+    "Venues, tools, and the time to prepare each session properly.",
+  ],
+  [
+    "Keeping the starters open",
+    "Maintaining the open-source templates so anyone can fork them.",
+  ],
+  [
+    "Free content",
+    "Tutorials, lab notes, and the newsletter that anyone can read.",
+  ],
+];
+const gets = [
+  [
+    "A clear, labelled mention",
+    "In the newsletter and on the relevant lab pages, marked as sponsored.",
+  ],
+  ["A credit in the starter", "In the README of a template you help support."],
+  [
+    "Honest feedback",
+    "What builders ask for and where the friction is, in general terms.",
+  ],
+];
+const rules = [
+  ["Always labelled", "Sponsored mentions are clearly marked as sponsored."],
+  [
+    "Editorial independence",
+    "Sponsors do not choose or review lab content, and money does not buy a recommendation.",
+  ],
+  [
+    "No subscriber data",
+    "Sponsors never receive attendee or subscriber details.",
+  ],
+  [
+    "We say no",
+    "We turn down sponsors that do not fit the labs, and we do not use logos without written permission.",
+  ],
+];
+const faqs = [
+  {
+    q: "Is this a partner program?",
+    a: "No. Sponsorship supports the labs. Platform partner programs are separate, and we only describe their status once it is confirmed in writing. See the partners page for where things stand.",
+  },
+  {
+    q: "Can we run a lab on our product?",
+    a: "We can build a lab around a tool when it fits the audience. It would still be an independent session, clearly described as ours, not as the vendor's training.",
+  },
+  {
+    q: "What does it cost?",
+    a: "It depends on what you want to support. Write to us and we will suggest options.",
+  },
+];
+---
+
+<Layout
+  title="Sponsors: support the AI labs"
+  description="Support hands-on AI labs and open-source starter templates. Clearly labelled sponsorship, editorial independence, and no subscriber data shared."
+>
+  <PageHero
+    kicker="Sponsors"
+    title="Support the labs."
+    lede="Sponsors help us run hands-on labs and keep the starter templates open. Here is how it works, and the rules we hold to."
+  />
+
+  <section class="py-16 lg:py-24">
+    <div class="shell">
+      <div class="grid gap-14 lg:grid-cols-3 lg:gap-12">
+        {[
+          ["What it supports", supports],
+          ["What sponsors get", gets],
+          ["Our rules", rules],
+        ].map(([title, items]) => (
+          <div>
+            <h2 class="font-display text-[22px] font-semibold text-ink">
+              {title}
+            </h2>
+            <dl class="mt-6">
+              {(items as string[][]).map(([k, v]) => (
+                <div class="py-5">
+                  <dt class="text-[16px] font-medium text-ink">{k}</dt>
+                  <dd class="mt-1.5 text-[15px] leading-relaxed text-ink-soft">
+                    {v}
+                  </dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+        ))}
+      </div>
+      <p class="mt-12 max-w-2xl text-[16px] leading-relaxed text-ink-soft">
+        To talk about sponsoring, write to{" "}
+        <a href={`mailto:${site.email}`} class="link-underline text-ink">
+          {site.email}
+        </a>{" "}
+        or use the{" "}
+        <a href="/contact/" class="link-underline text-ink">
+          contact page
+        </a>
+        .
+      </p>
+    </div>
+  </section>
+
+  <FAQ items={faqs} heading="About sponsoring" figure="vault" />
+  <CTA />
+</Layout>

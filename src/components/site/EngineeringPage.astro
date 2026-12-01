@@ -1,0 +1,116 @@
+---
+import Layout from "@/layouts/Layout.astro";
+import PageHero from "@/components/site/PageHero.astro";
+import FAQ from "@/components/site/FAQ.astro";
+import CTA from "@/components/site/CTA.astro";
+import type { EngineeringTopic } from "@/lib/engineering";
+import { site } from "@/lib/site";
+interface Props {
+  topic: EngineeringTopic;
+}
+const { topic } = Astro.props;
+const schema = {
+  "@context": "https://schema.org",
+  "@type": "Service",
+  name: topic.title,
+  description: topic.description,
+  provider: { "@id": site.url + "/#organization" },
+  audience: { "@type": "Audience", audienceType: "Startup founders" },
+};
+---
+
+<Layout
+  title={topic.title}
+  description={topic.description}
+  schema={[schema]}
+  crumbLabel={topic.title}
+>
+  <PageHero
+    title={topic.heading}
+    lede={topic.intro}
+    action={{ label: "Explore co-building", href: "/co-build/" }}
+    figure={topic.figure}
+  />
+  <section class="studio-section bg-panel">
+    <div class="shell split-story">
+      <h2 class="text-title">Inside the product.</h2>
+      <p>{topic.definition}</p>
+    </div>
+  </section>
+  <section class="studio-section shell">
+    <div class="section-head">
+      <h2 class="text-title">What it can do.</h2>
+      <p>
+        These are patterns we can build into a venture. The product’s users,
+        data, and constraints decide which ones belong.
+      </p>
+    </div>
+    <dl class="engineering-rows">
+      {topic.patterns.map(([title, body]) => (
+        <div>
+          <dt>{title}</dt>
+          <dd>{body}</dd>
+        </div>
+      ))}
+    </dl>
+  </section>
+  <section class="studio-section bg-panel">
+    <div class="shell split-story">
+      <h2 class="text-title">How we build it.</h2>
+      <ol class="studio-process">
+        {topic.decisions.map(([title, body]) => (
+          <li>
+            <div>
+              <h3>{title}</h3>
+              <p>{body}</p>
+            </div>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+  <section class="studio-section shell">
+    <div class="split-story">
+      <div>
+        <h2 class="text-title">Built to keep running.</h2>
+        <p class="mt-7">
+          The handover and operating work are part of the product. We agree
+          responsibilities and the first release’s scope with the founders
+          before building.
+        </p>
+      </div>
+      <ul class="space-y-5">
+        {topic.deliverables.map((item) => (
+          <li class="text-[20px]">{item}</li>
+        ))}
+      </ul>
+    </div>
+    <div class="mt-16 split-story">
+      <h3 class="text-[28px]">Built and operated here.</h3>
+      <p>
+        Our own venture,{" "}
+        <a href="/ventures/clawbuilders/" class="link-underline">
+          ClawBuilders.club
+        </a>
+        , combines agent endpoints, a judge agent, realtime interaction, events,
+        and a builder community. We make the engineering choices and run the
+        product ourselves.
+      </p>
+    </div>
+  </section>
+  <FAQ items={topic.faqs} heading="A closer look" />
+  <section class="shell pb-20">
+    <nav aria-label="Related engineering topics" class="page-jumps">
+      <a href="/services/">AI product engineering</a>
+      <a href="/technology/">Our technology</a>
+      <a href="/cloudflare/">Agents on Cloudflare</a>
+      <a href="/co-build/#selection">Who we select</a>
+    </nav>
+  </section>
+  <CTA
+    title="Build it with us."
+    body="Tell us what the AI needs to do, what you have tried, and where the product is today."
+    label="Apply to co-build"
+    href="/co-build/#apply"
+  />
+</Layout>

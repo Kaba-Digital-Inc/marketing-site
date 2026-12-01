@@ -1,0 +1,70 @@
+---
+import Layout from "@/layouts/Layout.astro";
+import PageHero from "@/components/site/PageHero.astro";
+import CTA from "@/components/site/CTA.astro";
+const resources = [
+  [
+    "Hands-on labs",
+    "Build agents, explore voice, and work through practical AI ideas in short checkpoints.",
+    "/labs/",
+    "Explore the labs",
+  ],
+  [
+    "Starter templates",
+    "See the code taking shape behind the labs, with public repository links as each starter is released.",
+    "/starters/",
+    "Browse the starters",
+  ],
+  [
+    "Tutorials and notes",
+    "Plain-language concepts, technical walkthroughs, and lessons from building.",
+    "/blog/",
+    "Read the blog",
+  ],
+  [
+    "Team workshops",
+    "Bring a small team together around a theme, a working starter, and a few hours of making.",
+    "/workshops/",
+    "Plan a workshop",
+  ],
+];
+---
+
+<Layout
+  title="Learn AI by building"
+  description="Practical AI labs, tutorials, starter templates, and team workshops from Kaba Digital Inc.’s venture studio. Learn by building, in Toronto and online."
+>
+  <PageHero
+    title="Build. Learn. Repeat."
+    lede="The practical parts of what we are learning, shared through hands-on labs, starter code, and writing. For people who want to make something."
+    figure="keyboard"
+    figureLabel="An isometric keyboard for hands-on building"
+  />
+  <section class="studio-section shell">
+    <div class="space-y-6">
+      {resources.map(([title, body, href, label]) => (
+        <a
+          href={href}
+          class="note-link grid gap-5 md:grid-cols-[1fr_1fr_auto] items-center"
+        >
+          <h2 class="text-[32px]">{title}</h2>
+          <p>{body}</p>
+          <span class="text-signal">{label} ↗</span>
+        </a>
+      ))}
+    </div>
+    <p class="mt-10 max-w-2xl">
+      Lab dates are announced when they are set.{" "}
+      <a href="/newsletter/" class="link-underline">
+        Join the newsletter
+      </a>{" "}
+      to hear about new sessions and releases.
+    </p>
+  </section>
+  <CTA
+    title="Make room for a team build."
+    body="Tell us what your team wants to learn, the stack you use, and what you would like to make."
+    label="Explore team workshops"
+    href="/workshops/"
+  />
+</Layout>

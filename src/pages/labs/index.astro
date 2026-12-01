@@ -1,0 +1,59 @@
+---
+import Layout from "@/layouts/Layout.astro";
+import PageHero from "@/components/site/PageHero.astro";
+import CTA from "@/components/site/CTA.astro";
+import { getLabs, statusLabel } from "@/lib/labs";
+const labs = await getLabs();
+---
+
+<Layout
+  title="Hands-on AI labs"
+  description="Hands-on AI labs: build agents, explore policy as code, work with voice, and learn by making. Themes and prerequisites for every session."
+>
+  <PageHero
+    title="Learn by making."
+    lede="One theme, a starter, and people building beside you. Work through a real AI idea in short checkpoints and keep the code."
+    figure="riffle"
+  />
+  <section class="shell pb-24">
+    <ul class="space-y-5">
+      {labs.map((l) => (
+        <li>
+          <a
+            href={`/labs/${l.id}/`}
+            class="note-link grid gap-6 lg:grid-cols-[.8fr_1.5fr_1fr]"
+          >
+            <div class="text-ink-mute">
+              <p>{statusLabel[l.data.status]}</p>
+              <p>
+                {l.data.level} · {l.data.duration}
+              </p>
+            </div>
+            <div>
+              <h2 class="text-[28px] leading-tight">{l.data.title}</h2>
+              <p class="mt-4">{l.data.summary}</p>
+            </div>
+            <div>
+              <p class="text-ink-mute">{l.data.stack.join(" · ")}</p>
+              <p class="text-signal mt-5">Explore the lab ↗</p>
+            </div>
+          </a>
+        </li>
+      ))}
+    </ul>
+    <p class="mt-10 max-w-2xl">
+      Planned labs have no date yet. Dates and places appear here when they are
+      set, and in the{" "}
+      <a class="link-underline" href="/newsletter/">
+        newsletter
+      </a>
+      .
+    </p>
+  </section>
+  <CTA
+    title="Bring a lab to your team."
+    body="Choose a theme or tell us what your team wants to learn. Sessions run in Toronto and online."
+    label="Explore team workshops"
+    href="/workshops/"
+  />
+</Layout>

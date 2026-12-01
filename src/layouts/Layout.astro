@@ -4,7 +4,6 @@ import Footer from "@/components/site/Footer.astro";
 import { Toaster } from "@/components/ui/toaster";
 import ConsentBanner from "@/components/ConsentBanner";
 import { site } from "@/lib/site";
-import { getVisibleProjects } from "@/lib/projects";
 import "@/styles/globals.css";
 
 interface Props {
@@ -18,42 +17,44 @@ interface Props {
   crumbLabel?: string;
 }
 
-const { title, description = site.description, ogType = "website", schema = [], crumbLabel } = Astro.props;
-
-const workItems = (await getVisibleProjects()).map((p) => ({
-  label: p.data.title,
-  href: `/work/${p.id}/`,
-  note: p.data.tagline,
-}));
+const {
+  title,
+  description = site.description,
+  ogType = "website",
+  schema = [],
+  crumbLabel,
+} = Astro.props;
 
 const path = Astro.url.pathname;
 const canonical = new URL(path, site.url).href;
 const mdHref = path === "/" ? "/index.md" : path.replace(/\/$/, "") + ".md";
+const markdownAvailable = !/^\/404(?:\.html)?\/?$/.test(path);
 const fullTitle = title.includes(site.name) ? title : `${title} | ${site.name}`;
 
 const ogImage = new URL("/og.png", site.url).href;
 
 const segmentLabels: Record<string, string> = {
-  "ai-native": "AI-native",
-  startups: "Startups",
-  enterprise: "Enterprise",
-  services: "Services",
-  work: "Work",
-  stack: "Technology",
+  services: "AI product engineering",
+  investors: "Investors & accelerators",
+  locations: "Where we work",
+  toronto: "Toronto",
+  cloudflare: "Agents on Cloudflare",
+  technology: "Technology",
+  ventures: "Ventures",
+  "co-build": "Co-build",
+  learn: "Learn",
+  labs: "Labs",
+  workshops: "Team workshops",
+  starters: "Starter templates",
+  blog: "Blog",
+  newsletter: "Newsletter",
+  sponsors: "Sponsors",
+  partners: "Partners",
   about: "About",
   contact: "Contact",
   privacy: "Privacy policy",
   terms: "Terms",
-  insights: "Insights",
-  locations: "Locations",
-  partners: "Partners",
-  cloudflare: "Agents on Cloudflare",
-  investors: "Investors",
-  "ai-agent-development": "AI agent development",
-  "ai-automation": "AI automation",
-  "ai-workshops": "AI workshops and labs",
   "for-agents": "For AI agents",
-  toronto: "Toronto",
 };
 
 const segments = path.split("/").filter(Boolean);
@@ -63,12 +64,23 @@ const breadcrumb =
         "@context": "https://schema.org",
         "@type": "BreadcrumbList",
         itemListElement: [
-          { "@type": "ListItem", position: 1, name: "Home", item: site.url + "/" },
+          {
+            "@type": "ListItem",
+            position: 1,
+            name: "Home",
+            item: site.url + "/",
+          },
           ...segments.map((seg, i) => ({
             "@type": "ListItem",
             position: i + 2,
-            name: i === segments.length - 1 && crumbLabel ? crumbLabel : (segmentLabels[seg] ?? seg),
-            item: new URL("/" + segments.slice(0, i + 1).join("/") + "/", site.url).href,
+            name:
+              i === segments.length - 1 && crumbLabel
+                ? crumbLabel
+                : (segmentLabels[seg] ?? seg),
+            item: new URL(
+              "/" + segments.slice(0, i + 1).join("/") + "/",
+              site.url,
+            ).href,
           })),
         ],
       }
@@ -76,7 +88,7 @@ const breadcrumb =
 
 const orgSchema = {
   "@context": "https://schema.org",
-  "@type": "ProfessionalService",
+  "@type": "Organization",
   "@id": site.url + "/#organization",
   name: site.name,
   legalName: site.name,
@@ -88,16 +100,14 @@ const orgSchema = {
   sameAs: [site.linkedin],
   areaServed: "Worldwide",
   knowsAbout: [
-    "AI agent development",
-    "Startup AI engineering partnerships",
-    "AI workshops and hands-on labs for teams",
-    "Lightweight AI reviews of companies",
-    "AI automation for small business",
-    "Enterprise AI governance",
+    "AI venture building",
+    "Product design and development",
+    "Building AI agents",
+    "Policy as code for AI agents",
+    "Agents on Cloudflare",
     "Voice agents",
-    "Retrieval-augmented generation",
-    "AI evaluation and observability",
-    "AI product engineering",
+    "AI-assisted engineering",
+    "Open-source AI starter templates",
   ],
   address: {
     "@type": "PostalAddress",
@@ -123,9 +133,16 @@ const jsonLd = [orgSchema, ...(breadcrumb ? [breadcrumb] : []), ...schema];
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
-    <link rel="alternate" type="text/markdown" href={mdHref} title="Markdown version of this page" />
+    {markdownAvailable && (
+      <link
+        rel="alternate"
+        type="text/markdown"
+        href={mdHref}
+        title="Markdown version of this page"
+      />
+    )}
     <link rel="alternate" type="text/plain" href="/llms.txt" title="llms.txt" />
-    <meta name="theme-color" content="#08090a" />
+    <meta name="theme-color" content="#111315" />
 
     <meta property="og:type" content={ogType} />
     <meta property="og:site_name" content={site.name} />
@@ -135,21 +152,27 @@ const jsonLd = [orgSchema, ...(breadcrumb ? [breadcrumb] : []), ...schema];
     <meta property="og:image" content={ogImage} />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="Kaba Digital Inc.: AI agent development and automation" />
+    <meta
+      property="og:image:alt"
+      content="Kaba Digital Inc.: Independent AI venture studio"
+    />
     <meta property="og:locale" content="en_CA" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={fullTitle} />
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={ogImage} />
 
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap"
+      rel="preload"
+      href="/fonts/manrope-latin.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
     />
 
-    {jsonLd.map((obj) => <script type="application/ld+json" set:html={JSON.stringify(obj)} />)}
+    {jsonLd.map((obj) => (
+      <script type="application/ld+json" set:html={JSON.stringify(obj)} />
+    ))}
   </head>
   <body>
     <a
@@ -158,11 +181,11 @@ const jsonLd = [orgSchema, ...(breadcrumb ? [breadcrumb] : []), ...schema];
     >
       Skip to content
     </a>
-    <SiteNav client:load currentPath={path} workItems={workItems} />
+    <SiteNav client:load currentPath={path} />
     <main id="main">
       <slot />
     </main>
-    <Footer />
+    <Footer markdownAvailable={markdownAvailable} />
     <Toaster client:load />
     <ConsentBanner client:idle />
     <script src="/webmcp.js" defer is:inline></script>

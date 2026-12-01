@@ -5,16 +5,17 @@
     "jsxImportSource": "react",
     "baseUrl": ".",
     "paths": {
-      "@/*": ["./src/*"]
+      "@/*": [
+        "./src/*"
+      ]
     }
   },
   "include": [
-    "src/**/*",
-    "node_modules/astro/tsconfigs/${configDir}/.astro/types.d.ts",
-    "node_modules/astro/tsconfigs/${configDir}/**/*"
+    ".astro/types.d.ts",
+    "src/**/*"
   ],
   "exclude": [
     "node_modules",
-    "node_modules/astro/tsconfigs/${configDir}/dist"
+    "dist"
   ]
 }

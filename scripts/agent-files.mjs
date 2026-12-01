@@ -55,15 +55,15 @@ export async function buildAgentFiles(distDir) {
   pages.sort((a, b) => a.urlPath.length - b.urlPath.length || a.urlPath.localeCompare(b.urlPath));
 
   const groups = [
-    ["Start here", (p) => ["/", "/about/", "/contact/", "/for-agents/"].includes(p.urlPath)],
-    ["Who we help", (p) => ["/startups/", "/ai-native/", "/enterprise/", "/investors/"].includes(p.urlPath)],
-    ["Services", (p) => p.urlPath.startsWith("/services") || p.urlPath === "/cloudflare/" || p.urlPath === "/stack/"],
-    ["Work and partners", (p) => p.urlPath.startsWith("/work") || p.urlPath.startsWith("/partners")],
-    ["Insights", (p) => p.urlPath.startsWith("/insights")],
-    ["Locations", (p) => p.urlPath.startsWith("/locations")],
+    ["Founders and investors", (p) => p.urlPath === "/co-build/" || p.urlPath === "/investors/"],
+    ["AI product engineering", (p) => p.urlPath.startsWith("/services/") || p.urlPath === "/cloudflare/"],
+    ["The studio", (p) => ["/", "/co-build/", "/technology/", "/about/", "/contact/", "/for-agents/"].includes(p.urlPath) || p.urlPath.startsWith("/ventures/") || p.urlPath.startsWith("/locations/")],
+    ["Labs and workshops", (p) => p.urlPath.startsWith("/labs") || p.urlPath === "/workshops/" || p.urlPath === "/starters/" || p.urlPath === "/learn/"],
+    ["Blog", (p) => p.urlPath.startsWith("/blog")],
+    ["Community", (p) => ["/newsletter/", "/sponsors/"].includes(p.urlPath) || p.urlPath.startsWith("/partners")],
   ];
   const used = new Set();
-  let index = `# Kaba Digital Inc.\n\n> Toronto AI engineering studio. We build and run production AI agents and automation for small businesses, startups, and enterprises, run hands-on AI labs and workshops for teams, and partner with selected startups for pay plus equity. We cannot guarantee outcomes, and say so.\n\nEvery page below is also available as clean markdown. The full site in one file is at ${SITE}/llms-full.txt. Contact: team@kabadigitalinc.com.\n`;
+  let index = `# Kaba Digital Inc.\n\n> An independent AI venture studio in Toronto. We build our own apps and co-build new products with startup founders. Labs, tutorials, and starter templates share what we learn.\n\nEvery page below is also available as clean markdown. The full site in one file is at ${SITE}/llms-full.txt. Contact: team@kabadigitalinc.com.\n`;
   for (const [name, test] of groups) {
     const list = pages.filter((p) => test(p) && !used.has(p.urlPath));
     if (!list.length) continue;

@@ -23,4 +23,4 @@ Allow: /
 
 Sitemap: https://kabadigitalinc.com/sitemap-index.xml
 
-# Machine-readable versions: /llms.txt, /llms-full.txt, and a .md twin of every page (for example /services/ai-workshops.md).
+# Machine-readable versions: /llms.txt, /llms-full.txt, and a .md twin of every page (for example /co-build.md).

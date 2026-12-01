@@ -8,7 +8,7 @@ type Step = { title: string; body: string; story: SceneName; storyLabel: string 
 const DWELL_MS = 5500;
 
 /**
- * "How an engagement runs": one animated explainer scene per step, with a Rive progress rail under it
+ * "How a lab runs": one animated explainer scene per step, with a Rive progress rail under it
  * (rive/engagement, built with the Rive CLI) and the four steps beside it.
  * The rail reads a `step` number; the step buttons write it, clicking a node on the rail writes it too,
  * and it advances by itself until the visitor picks a step. The text is real HTML, so it works without Rive.
@@ -129,7 +129,7 @@ export default function EngagementJourney({ steps }: { steps: Step[] }) {
 
       <div className="px-7 py-10 sm:px-10 lg:py-12">
         <h2 className="font-display text-[28px] font-semibold leading-tight tracking-tight text-chalk sm:text-[32px]">
-          <span className="text-signal">How</span> an engagement runs
+          <span className="text-signal">How</span> a lab runs
         </h2>
 
         <ol className="mt-8 space-y-2">

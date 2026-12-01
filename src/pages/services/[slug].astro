@@ -1,0 +1,13 @@
+---
+import EngineeringPage from "@/components/site/EngineeringPage.astro";
+import { engineering } from "@/lib/engineering";
+export function getStaticPaths() {
+  return engineering.map((topic) => ({
+    params: { slug: topic.id },
+    props: { topic },
+  }));
+}
+const { topic } = Astro.props;
+---
+
+<EngineeringPage topic={topic} />

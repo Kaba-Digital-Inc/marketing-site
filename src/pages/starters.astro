@@ -1,0 +1,75 @@
+---
+import Layout from "@/layouts/Layout.astro";
+import PageHero from "@/components/site/PageHero.astro";
+import CTA from "@/components/site/CTA.astro";
+import { getStarters } from "@/lib/labs";
+
+const starters = await getStarters();
+---
+
+<Layout
+  title="Open-source starter templates for AI labs"
+  description="Open-source starter templates for our hands-on AI labs: a policy-as-code agent, a Cloudflare agent, an MCP server, and more. Fork them and build on them."
+>
+  <PageHero
+    kicker="Starter templates"
+    title="A place to start."
+    lede="Starter templates for our labs, with public repository links as each one is released. See what is ready and what is still taking shape."
+    figure="terminal"
+    figureLabel="A terminal window, standing for starter code"
+  />
+
+  <section class="py-16 lg:py-24">
+    <div class="shell">
+      <ul class="grid gap-6">
+        {starters.map((s) => (
+          <li class="panel grid gap-x-16 p-7 lg:grid-cols-2">
+            <div class="flex items-center justify-between text-[13px] text-chalk-mute">
+              <span class="label-mono">
+                {s.data.status === "published" ? "Published" : "In progress"}
+              </span>
+              <span>{s.data.license} licence</span>
+            </div>
+            <h2 class="mt-4 font-display text-[22px] font-semibold leading-snug text-chalk">
+              {s.data.title}
+            </h2>
+            <p class="mt-3 text-[15.5px] leading-relaxed text-chalk-soft text-pretty">
+              {s.data.summary}
+            </p>
+            <p class="label-mono mt-6">What you learn</p>
+            <ul class="mt-3 space-y-1.5 text-[14.5px] text-chalk-soft">
+              {s.data.learns.map((l) => (
+                <li>{l}</li>
+              ))}
+            </ul>
+            <ul class="mt-5 flex flex-wrap gap-2">
+              {s.data.stack.map((t) => (
+                <li class="bg-panel-2 px-3 py-1 text-[14px] text-chalk-mute">
+                  {t}
+                </li>
+              ))}
+            </ul>
+            <p class="mt-6 text-[14.5px]">
+              {s.data.repo ? (
+                <a
+                  href={s.data.repo}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="link-underline text-chalk"
+                >
+                  View the repository
+                </a>
+              ) : (
+                <span class="text-chalk-mute">
+                  Repository link appears when it is public.
+                </span>
+              )}
+            </p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <CTA />
+</Layout>

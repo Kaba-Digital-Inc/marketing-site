@@ -93,8 +93,8 @@ type Props = {
 };
 
 /**
- * Isometric line figure from @lucasmarkes/hairline, tinted to the Signal palette:
- * cyan for what is lit, cool greys for structure. Mount with client:visible.
+ * Isometric line figure from @lucasmarkes/hairline, tinted to the Matter palette:
+ * blue for what is lit, cool greys for structure. Mount with client:visible.
  *
  * Hairline figures normally move only under the pointer. When idle is on, a virtual
  * pointer drifts along a gentle path so the figure is alive on its own, and a real
@@ -105,7 +105,7 @@ export default function Figure({
   name,
   label,
   intensity = 0.6,
-  plate = "#0e1012",
+  plate = "#111315",
   idle = true,
   followParent,
   className,
@@ -221,10 +221,10 @@ export default function Figure({
 
   const style = {
     "--hairline-plate": plate,
-    "--hairline-hi": "#35d6f5",
-    "--hairline-edge": "#a4acb6",
-    "--hairline-mid": "#4b535c",
-    "--hairline-lo": "#262b31",
+    "--hairline-hi": "#a9c2ff",
+    "--hairline-edge": "#b2bdcc",
+    "--hairline-mid": "#68778b",
+    "--hairline-lo": "#3b4757",
     "--hairline-stroke": 1,
   } as CSSProperties;
 

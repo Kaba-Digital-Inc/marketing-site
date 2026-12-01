@@ -1,0 +1,27 @@
+---
+import Layout from "@/layouts/Layout.astro";
+import PageHero from "@/components/site/PageHero.astro";
+import VentureFeature from "@/components/site/VentureFeature.astro";
+import CTA from "@/components/site/CTA.astro";
+import { getVentures } from "@/lib/ventures";
+const ventures = await getVentures();
+---
+
+<Layout
+  title="Ventures we build and run"
+  description="Explore the products founded and built inside Kaba Digital Inc.’s AI venture studio, starting with ClawBuilders.club."
+>
+  <PageHero
+    title="Ideas, out in the world."
+    lede="Products we believe in enough to build, launch, and run ourselves. This is the work taking shape inside the studio."
+    action={{ label: "Explore the ventures", href: "#venture-list" }}
+    figure="branches"
+    figureLabel="Isometric branches connecting a shared starting point to new products"
+  />
+  <section id="venture-list" class="shell pb-24 space-y-12">
+    {ventures.map((venture) => (
+      <VentureFeature venture={venture} />
+    ))}
+  </section>
+  <CTA title="What could we build next?" />
+</Layout>

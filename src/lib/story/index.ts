@@ -1,10 +1,12 @@
-import { mountScopeStory } from "../scopeStory";
-import { mountProve } from "./prove";
-import { mountBuild } from "./build";
-import { mountRun } from "./run";
-import { mountHero } from "./hero";
+import { mountLabHero, mountLabTheme, mountLabTemplate, mountLabBuild, mountLabTakeHome } from "./lab";
 
-export type SceneName = "scope" | "prove" | "build" | "run" | "hero";
+export type SceneName = "labhero" | "theme" | "template" | "build" | "takehome";
 export type Mount = (svg: SVGSVGElement, reduced: boolean, frozen?: number) => () => void;
-export const scenes: Partial<Record<SceneName, Mount>> = { scope: mountScopeStory, prove: mountProve, build: mountBuild, run: mountRun, hero: mountHero };
-export const sizes: Record<SceneName, [number, number]> = { scope: [420, 440], prove: [420, 440], build: [420, 440], run: [420, 440], hero: [460, 420] };
+export const scenes: Record<SceneName, Mount> = {
+  labhero: mountLabHero,
+  theme: mountLabTheme,
+  template: mountLabTemplate,
+  build: mountLabBuild,
+  takehome: mountLabTakeHome,
+};
+export const sizes: Record<SceneName, [number, number]> = { labhero: [460, 420], theme: [420, 440], template: [420, 440], build: [420, 440], takehome: [420, 440] };

@@ -7,7 +7,7 @@ export default function StoryScene({ scene, label, active = true }: { scene: Sce
   const [w, h] = sizes[scene];
   useEffect(() => {
     const mount = scenes[scene];
-    if (!ref.current || !active || !mount) return;
+    if (!ref.current || !active) return;
     return mount(ref.current, window.matchMedia("(prefers-reduced-motion: reduce)").matches);
   }, [scene, active]);
   return <svg ref={ref} viewBox={`0 0 ${w} ${h}`} role="img" aria-label={label} className="h-full w-full" />;

@@ -1,0 +1,145 @@
+---
+import ServiceLanding from "@/components/site/ServiceLanding.astro";
+---
+
+<ServiceLanding
+  title="Team workshops: hands-on AI labs for your team"
+  description="Book a hands-on AI lab for your team or community. Build with open-source starter templates, on the stack you choose. In person in Toronto or online."
+  kicker="Team workshops"
+  heading="A few hours. A real build."
+  lede="A live session where your team builds with an open-source starter template, on the stack you choose, and leaves with working code."
+  figure="laptop"
+  figureLabel="A laptop opening, standing for a team building together"
+  definition={{
+    question: "What is a team lab?",
+    answer:
+      "A team lab is a hands-on session where everyone builds something with AI tools rather than watching slides. We pick a theme together, such as policy as code for agents or voice agents, and the team starts from an open-source starter template and builds in short checkpoints, with a host in the room. Participants keep the code and the notes. Labs teach; they are not certifications and they do not promise a business result.",
+  }}
+  audiences={[
+    {
+      name: "Engineering teams",
+      body: "Learn a new stack together in an afternoon, with working code at the end.",
+      href: "/labs/",
+    },
+    {
+      name: "Communities and meetups",
+      body: "Host a themed build night. Bring the people, we bring the theme and the starter.",
+      href: "/labs/",
+    },
+    {
+      name: "Learning days and hackathons",
+      body: "A focused, DIY build track for a day your team has already set aside.",
+      href: "/contact/",
+    },
+  ]}
+  builds={[
+    {
+      name: "Policy as code for AI agents",
+      body: "Write the rules an agent must follow as code, and test them.",
+    },
+    {
+      name: "Agents on Cloudflare",
+      body: "Build and deploy a stateful agent on a modern edge platform.",
+    },
+    {
+      name: "Vercel AI SDK, Mastra, and Next.js",
+      body: "A streaming chat, a tool, and a small workflow in a web app.",
+    },
+    {
+      name: "Voice agents with LiveKit",
+      body: "A realtime voice agent that listens, thinks, and speaks.",
+    },
+    {
+      name: "AI-assisted engineering",
+      body: "Work with an AI coding assistant, add an MCP server, and write evals.",
+    },
+    {
+      name: "Your own theme",
+      body: "React, Vite, Next.js, or Dioxus: we are framework-agnostic and can build a lab around what your team uses.",
+    },
+  ]}
+  process={[
+    {
+      name: "Scope",
+      body: "A short call about who attends, what they already know, the stack, and what they should be able to do afterwards.",
+    },
+    {
+      name: "Choose a theme",
+      body: "We pick a lab from the catalogue or shape one around your stack, and agree confidentiality in writing if you need it.",
+    },
+    {
+      name: "Run the lab",
+      body: "A live, hands-on session, in person in Toronto or online, with checkpoints and time for questions.",
+    },
+    {
+      name: "Take it home",
+      body: "The starter code, session notes, and a recording if everyone agrees.",
+    },
+  ]}
+  deliverables={[
+    "An open-source starter template the team keeps",
+    "Session notes with the main decisions and next steps",
+    "A recording, if everyone agrees",
+    "Follow-up questions answered by email",
+  ]}
+  notIncluded={[
+    "Certification or accreditation",
+    "A promise of a particular business result",
+    "Production software delivery within a workshop. Co-building a venture is a separate partnership.",
+    "Teaching tools we do not use ourselves. We will say so and suggest someone else.",
+  ]}
+  proof={{
+    body: "Our lab themes and notes are public, and starter repositories are linked as they are released. Explore them before booking a session.",
+    links: [
+      { label: "The labs", href: "/labs/" },
+      { label: "Starter templates", href: "/starters/" },
+      { label: "The blog", href: "/blog/" },
+    ],
+  }}
+  faqs={[
+    {
+      q: "How long is a team lab?",
+      a: "Usually a half day for one theme. A full day goes deeper, and a short series of sessions suits teams that want to keep building. We recommend a format after a short call.",
+    },
+    {
+      q: "How many people can attend?",
+      a: "Small groups work best because people build rather than watch. We will suggest a group size for the theme and can run more than one session for a larger team.",
+    },
+    {
+      q: "In person or online?",
+      a: "Both. We are based in Toronto and can run sessions in person in the area or online anywhere.",
+    },
+    {
+      q: "Can you build a lab around our stack?",
+      a: "Yes. We are framework-agnostic and can adapt the starter to what your team uses. If a topic is outside what we know well, we will say so.",
+    },
+    {
+      q: "Will our information stay confidential?",
+      a: "Yes. We agree confidentiality in writing before the session if you need it, and we only use your examples if you choose to share them.",
+    },
+    {
+      q: "How much does it cost?",
+      a: "It depends on the format, group size, and how much we tailor the lab. We scope each session and quote a fixed price before work starts.",
+    },
+  ]}
+  related={[
+    {
+      label: "The labs",
+      href: "/labs/",
+      note: "Themes, levels, and what you build",
+    },
+    {
+      label: "Starter templates",
+      href: "/starters/",
+      note: "Open-source code to begin from",
+    },
+    {
+      label: "Newsletter",
+      href: "/newsletter/",
+      note: "New labs and tutorials by email",
+    },
+    { label: "Contact", href: "/contact/", note: "Ask about a team lab" },
+  ]}
+  serviceName="Team AI workshops and hands-on labs"
+  serviceType="AI training and workshops"
+/>

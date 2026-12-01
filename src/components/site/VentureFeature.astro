@@ -1,0 +1,37 @@
+---
+import type { CollectionEntry } from "astro:content";
+interface Props {
+  venture: CollectionEntry<"ventures">;
+}
+const { venture } = Astro.props;
+const { data } = venture;
+---
+
+<article class="venture-feature">
+  <a
+    class="venture-picture"
+    href={`/ventures/${venture.id}/`}
+    aria-label={`Explore ${data.title}`}
+  >
+    {data.image && (
+      <img
+        src={data.image}
+        alt={data.imageAlt ?? data.title}
+        width="1280"
+        height="800"
+        loading="lazy"
+      />
+    )}
+  </a>
+  <div class="venture-copy">
+    <p class="venture-state">
+      {data.status === "live" ? "Live venture" : "In development"} ·{" "}
+      {data.relationship}
+    </p>
+    <h3>{data.title}</h3>
+    <p>{data.description}</p>
+    <a href={`/ventures/${venture.id}/`} class="link-underline">
+      Explore the venture <span aria-hidden="true">↗</span>
+    </a>
+  </div>
+</article>

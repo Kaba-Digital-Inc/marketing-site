@@ -1,0 +1,74 @@
+---
+import Layout from "@/layouts/Layout.astro";
+import CTA from "@/components/site/CTA.astro";
+import { getCollection, render } from "astro:content";
+import { site } from "@/lib/site";
+
+export async function getStaticPaths() {
+  const posts = await getCollection("posts");
+  return posts.map((post) => ({ params: { slug: post.id }, props: { post } }));
+}
+
+const { post } = Astro.props;
+const { Content } = await render(post);
+
+const fmt = (d: Date) =>
+  d.toLocaleDateString("en-CA", {
+    year: "numeric",
+    month: "long",
+    day: "numeric",
+    timeZone: "UTC",
+  });
+const minutes = Math.max(
+  2,
+  Math.round((post.body ?? "").split(/\s+/).length / 210),
+);
+const url = new URL(`/blog/${post.id}/`, site.url).href;
+
+const articleSchema = {
+  "@context": "https://schema.org",
+  "@type": "Article",
+  headline: post.data.title,
+  description: post.data.description,
+  datePublished: post.data.date.toISOString(),
+  dateModified: post.data.date.toISOString(),
+  mainEntityOfPage: url,
+  image: new URL("/og.png", site.url).href,
+  author: { "@id": site.url + "/#organization" },
+  publisher: { "@id": site.url + "/#organization" },
+};
+---
+
+<Layout
+  title={post.data.seoTitle ?? post.data.title}
+  description={post.data.description}
+  ogType="article"
+  schema={[articleSchema]}
+  crumbLabel={post.data.title}
+>
+  <article class="">
+    <header class="shell pt-14 lg:pt-20">
+      <nav aria-label="Article navigation">
+        <a href="/blog/" class="link-underline text-[14px] text-ink-mute">
+          ← All posts
+        </a>
+      </nav>
+
+      <h1 class="text-display mt-4 max-w-[24ch] font-display font-semibold text-ink text-balance">
+        {post.data.displayTitle ?? post.data.title}
+      </h1>
+      <p class="mt-6 text-[14px] text-ink-mute">
+        <time datetime={post.data.date.toISOString()}>
+          {fmt(post.data.date)}
+        </time>{" "}
+        · {post.data.category} · {minutes} min read · {site.shortName}
+      </p>
+    </header>
+    <div class="shell pb-16 pt-10 lg:pb-24">
+      <div class="prose-kaba max-w-[68ch]">
+        <Content />
+      </div>
+    </div>
+  </article>
+  <CTA />
+</Layout>

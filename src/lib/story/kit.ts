@@ -96,6 +96,13 @@ export const icons = {
   mail(g: Element, x: number, y: number, c: string) { el("rect", { x: x - 6, y: y - 4.4, width: 12, height: 8.8, rx: 1.8, ...S(c, 1.2) }, g); el("path", { d: `M${x - 5.6} ${y - 3.6} l5.6 4.4 l5.6 -4.4`, ...S(c, 1.2) }, g); },
   bolt(g: Element, x: number, y: number, c: string) { el("path", { d: `M${x + 1.5} ${y - 6.5} L${x - 4} ${y + 1} H${x} L${x - 1.5} ${y + 6.5} L${x + 4} ${y - 1} H${x}Z`, ...S(c, 1.2) }, g); },
   dot(g: Element, x: number, y: number, c: string) { el("circle", { cx: x, cy: y, r: 3, fill: c }, g); },
+  folder(g: Element, x: number, y: number, c: string) { el("path", { d: `M${x - 7} ${y - 4} h5 l2 2.4 h7 v8.2 h-14 Z`, ...S(c, 1.2) }, g); },
+  branch(g: Element, x: number, y: number, c: string) {
+    el("circle", { cx: x - 3.5, cy: y - 4.5, r: 1.8, ...S(c, 1.2) }, g); el("circle", { cx: x - 3.5, cy: y + 4.5, r: 1.8, ...S(c, 1.2) }, g); el("circle", { cx: x + 4, cy: y - 1, r: 1.8, ...S(c, 1.2) }, g);
+    el("path", { d: `M${x - 3.5} ${y - 2.7} v5.4 M${x + 4} ${y + 0.8} c0 3 -3 3.4 -7.5 3.4`, ...S(c, 1.2) }, g);
+  },
+  play(g: Element, x: number, y: number, c: string) { el("rect", { x: x - 6.5, y: y - 5, width: 13, height: 10, rx: 2.4, ...S(c, 1.2) }, g); el("path", { d: `M${x - 1.6} ${y - 2.4} l3.6 2.4 l-3.6 2.4 Z`, fill: c }, g); },
+  star(g: Element, x: number, y: number, c: string) { el("path", { d: `M${x} ${y - 6} l1.8 3.8 l4.1 .5 l-3 2.9 l.8 4.1 l-3.7 -2 l-3.7 2 l.8 -4.1 l-3 -2.9 l4.1 -.5 Z`, ...S(c, 1.1) }, g); },
 };
 
 /** Runs `draw(T)` on a loop. Calls `cycle(n)` when a new loop starts. Skips frames while off screen; holds `rest` for reduced motion. */

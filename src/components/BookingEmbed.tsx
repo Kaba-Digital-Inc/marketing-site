@@ -12,7 +12,7 @@ export default function BookingEmbed() {
       });
       cal("ui", {
         theme: "dark",
-        styles: { branding: { brandColor: "#35d6f5" } },
+        styles: { branding: { brandColor: "#a9c2ff" } },
         hideEventTypeDetails: false,
       });
     })();

@@ -1,9 +1,9 @@
 export const site = {
   name: "Kaba Digital Inc.",
   shortName: "Kaba Digital Inc.",
-  tagline: "AI engineering studio",
+  tagline: "AI venture studio",
   description:
-    "We build and run production AI agents and automation for small businesses, startups, and enterprises, with equity partnerships for selected startups.",
+    "An independent AI venture studio in Toronto. We build our own apps and co-build new products with startup founders.",
   url: "https://kabadigitalinc.com",
   email: "team@kabadigitalinc.com",
   address: {
@@ -17,30 +17,3 @@ export const site = {
   calLink: "kaba-digital-inc/30min",
   calNamespace: "30min",
 };
-
-export const nav = [
-  { label: "AI-native", href: "/ai-native" },
-  { label: "Startups", href: "/startups" },
-  { label: "Enterprise", href: "/enterprise" },
-  { label: "Investors", href: "/investors" },
-  { label: "Services", href: "/services" },
-  { label: "Work", href: "/work" },
-  { label: "Technology", href: "/stack" },
-  { label: "Agents on Cloudflare", href: "/cloudflare" },
-  { label: "Insights", href: "/insights" },
-  { label: "Partners", href: "/partners" },
-  { label: "Locations", href: "/locations" },
-  { label: "About", href: "/about" },
-  { label: "Contact", href: "/contact" },
-];
-
-/**
- * The entry offer. Set `price` (for example "from CAD 2,500") once decided and
- * every page that shows the audit will render it; null shows "fixed price".
- */
-export const audit = {
-  name: "AI-Native Audit",
-  duration: "1 to 2 weeks",
-  price: null as string | null,
-};
-

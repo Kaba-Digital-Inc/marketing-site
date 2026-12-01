@@ -1,83 +1,146 @@
 ---
 import Layout from "@/layouts/Layout.astro";
 import Hero from "@/components/site/Hero.astro";
-import Doors from "@/components/site/Doors.astro";
-import Partnership from "@/components/site/Partnership.astro";
-import ServicesGrid from "@/components/site/ServicesGrid.astro";
-import ProductsSection from "@/components/site/ProductsSection.astro";
-import OfferLadder from "@/components/site/OfferLadder.astro";
-import ProcessTimeline from "@/components/site/ProcessTimeline.astro";
-import FAQ from "@/components/site/FAQ.astro";
+import VentureFeature from "@/components/site/VentureFeature.astro";
 import CTA from "@/components/site/CTA.astro";
-
-const faqs = [
-  {
-    q: "What is AI agent development?",
-    a: "AI agent development is building software agents that take on real work: reading requests, using your tools and data, making decisions within rules you set, and asking a person when it matters. We design them with evaluation, guardrails, and monitoring so they keep working after launch.",
-  },
-  {
-    q: "What does an AI engineering studio do?",
-    a: "We design, build, and run production AI systems: agents that do real work, voice and retrieval systems, and AI features in products. We also help decide where AI is worth using, and where it is not.",
-  },
-  {
-    q: "How do your startup partnerships work?",
-    a: "We work with a few startups at a time on a paid engagement plus a small equity stake, agreed in writing. We choose carefully, because we are investing our time and judgment. You can see the criteria and apply on our startups page.",
-  },
-  {
-    q: "How is this different from a typical AI consultancy or agency?",
-    a: "We build the systems, not only the plan, and we share in the outcome with the startups we back. Our work ships with evaluation, guardrails, and monitoring, and the engineers who scope the work are the ones who build it.",
-  },
-  {
-    q: "Do you work with small businesses and enterprises too?",
-    a: "Yes. Small and mid-sized businesses usually begin with a fixed-scope AI-Native Audit. Larger organisations typically need help taking pilots into production, with governance and security review.",
-  },
-  {
-    q: "Do you work with investors?",
-    a: "Yes. We run hands-on AI labs for portfolio teams, for a fee, and offer engineering support for portfolio companies, lightweight AI snapshots of companies, and, only with a founder's consent and never for a fee, introductions to companies that may fit an investor's focus. We do not give investment advice. See our investors page for how we work.",
-  },
-  {
-    q: "Where are you based?",
-    a: "Toronto, Canada. We work with teams worldwide, remotely and by video.",
-  },
-];
+import { engineering } from "@/lib/engineering";
+import { criteria, process } from "@/lib/founders";
+import { getVentures } from "@/lib/ventures";
+import { getCollection } from "astro:content";
+const ventures = await getVentures();
+const posts = (await getCollection("posts"))
+  .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf())
+  .slice(0, 2);
 ---
 
-<Layout title="AI agent development and automation">
+<Layout title="AI venture studio in Toronto">
   <Hero />
-
-  <Doors />
-
-  <section class="border-t border-line py-20 lg:py-28">
-    <div class="shell">
-      <div class="flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
-        <div class="max-w-xl">
-          <span class="kicker">What we do</span>
-          <h2 class="text-title mt-5 font-display font-semibold text-ink text-balance">
-            Consulting that ends in working software.
-          </h2>
-        </div>
-        <a href="/services/" class="link-underline shrink-0 text-[15px]">All services</a>
-      </div>
-
-      <div class="mt-12">
-        <ServicesGrid limit={6} />
+  <section class="studio-section shell">
+    <div class="section-head">
+      <h2 class="text-title">Built and launched.</h2>
+      <p>
+        Our own ventures are where ideas meet real users. We design, build,
+        launch, and keep learning from what happens next.
+      </p>
+    </div>
+    {ventures.map((venture) => (
+      <VentureFeature venture={venture} />
+    ))}
+  </section>
+  <section class="co-build-band studio-section">
+    <div class="shell split-story">
+      <h2 class="text-title">
+        Your insight.
+        <br />
+        Our next venture.
+      </h2>
+      <div>
+        <p>
+          Some products start inside the studio. Others start with a founder who
+          sees a problem worth solving.
+        </p>
+        <p>
+          We join a small number of startups as hands-on co-builders, bringing
+          product thinking and AI engineering from the first working version
+          through launch.
+        </p>
+        <a href="/co-build/" class="btn-solid">
+          Co-build with us <span aria-hidden="true">↗</span>
+        </a>
       </div>
     </div>
   </section>
-
-  <OfferLadder
-    kicker="Start here"
-    heading="A fixed-scope audit is the easiest first step."
-    intro="Whatever your size, you can start small, prove the value, then decide how far to go. Every step has a fixed scope and a written deliverable, so there are no surprises halfway through."
-  />
-
-  <Partnership />
-
-  <ProductsSection />
-
-  <ProcessTimeline />
-
-  <FAQ items={faqs} heading="About the studio" />
-
+  <section class="studio-section shell">
+    <div class="section-head">
+      <h2 class="text-title">What we build.</h2>
+      <p>
+        AI agents, automation, voice, and knowledge systems, with the interface
+        and operating work around them. The product decides which pieces belong.
+      </p>
+    </div>
+    <dl class="engineering-rows">
+      {engineering.map((topic) => (
+        <div>
+          <dt>
+            <a href={`/services/${topic.id}/`} class="link-underline">
+              {topic.title
+                .replace(" for startup products", "")
+                .replace(" for startups", "")
+                .replace(" for AI products", "")}
+            </a>
+          </dt>
+          <dd>{topic.intro}</dd>
+        </div>
+      ))}
+    </dl>
+    <nav class="page-jumps mt-7" aria-label="More about our engineering">
+      <a href="/services/">AI product engineering</a>
+      <a href="/cloudflare/">Agents on Cloudflare</a>
+      <a href="/technology/">Our technology</a>
+    </nav>
+  </section>
+  <section class="studio-section bg-panel">
+    <div class="shell split-story">
+      <div>
+        <h2 class="text-title">Who we select.</h2>
+        <p class="mt-7">
+          Founders who understand a real problem, can reach users, and want a
+          hands-on partner in the product. Our model is a fee plus a small
+          equity stake, with terms agreed before the work starts.
+        </p>
+        <a class="btn-solid mt-7" href="/co-build/#selection">
+          How we choose ↗
+        </a>
+        <a class="link-underline block mt-6" href="/co-build/#commitments">
+          Our commitments to founders
+        </a>
+      </div>
+      <dl class="space-y-7">
+        {criteria.slice(0, 3).map(([title, body]) => (
+          <div>
+            <dt class="text-[24px] mb-3">{title}</dt>
+            <dd>{body}</dd>
+          </div>
+        ))}
+      </dl>
+    </div>
+    <div class="shell mt-16">
+      <h3 class="text-[28px] mb-8">From application to partnership.</h3>
+      <ol class="founder-steps">
+        {process.map(([title, body]) => (
+          <li>
+            <h4>{title}</h4>
+            <p>{body}</p>
+          </li>
+        ))}
+      </ol>
+      <a href="/co-build/#apply" class="link-underline inline-block mt-8">
+        Apply to co-build ↗
+      </a>
+    </div>
+  </section>
+  <section class="studio-section shell">
+    <div class="studio-notes">
+      <div>
+        <h2 class="text-title">Learn with us.</h2>
+        <p class="mt-7">
+          Running products gives us plenty to learn. Our labs, starter
+          templates, and writing open up the practical parts.
+        </p>
+        <a href="/learn/" class="link-underline inline-block mt-7">
+          Explore the resources ↗
+        </a>
+      </div>
+      <div class="note-list">
+        {posts.map((post) => (
+          <a href={`/blog/${post.id}/`} class="note-link">
+            <p class="text-ink-mute">{post.data.category}</p>
+            <h3>{post.data.title}</h3>
+            <p>{post.data.description}</p>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
   <CTA />
 </Layout>

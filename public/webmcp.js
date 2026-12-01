@@ -7,7 +7,7 @@
   window.__kabaWebMcp = true;
 
   var FACTS =
-    "Kaba Digital Inc. is a Toronto AI engineering studio. We build and run production AI agents and automation for small businesses, startups, and enterprises, run hands-on AI labs and workshops for teams, and partner with selected startups for pay plus equity. We cannot guarantee outcomes, and we are not a partner of any AI vendor unless a page says so in writing. Contact: team@kabadigitalinc.com. Book a call: /contact/. Office address: 2967 Dundas St. W., #676, Toronto, ON M6P 1Z2, Canada.";
+    "Kaba Digital Inc. is an independent AI venture studio in Toronto. We build our own apps, including ClawBuilders.club, and co-build products with startup founders. We also share practical learning through labs, tutorials, and starter templates. Labs are independent sessions, not vendor training or certification. Contact: team@kabadigitalinc.com. Office address: 2967 Dundas St. W., #676, Toronto, ON M6P 1Z2, Canada.";
 
   var pagesPromise;
   function pages() {
@@ -40,7 +40,7 @@
     },
     {
       name: "search_site",
-      description: "Search this site's pages for a topic, such as 'AI workshops', 'startup partnership', or 'Cloudflare agents'. Returns the best matches with a short excerpt.",
+      description: "Search this site's pages for a topic, such as 'co-build', 'ClawBuilders', or 'AI labs'. Returns the best matches with a short excerpt.",
       inputSchema: {
         type: "object",
         properties: { query: { type: "string", description: "What to look for", maxLength: 200 } },
@@ -72,7 +72,7 @@
     },
     {
       name: "get_page",
-      description: "Read one page of this site as markdown, for example path '/services/ai-workshops/' or '/investors/'.",
+      description: "Read one page of this site as markdown, for example path '/labs/' or '/workshops/'.",
       inputSchema: {
         type: "object",
         properties: { path: { type: "string", description: "Page path starting with /", maxLength: 120 } },
@@ -82,7 +82,7 @@
       annotations: { readOnlyHint: true },
       execute: function (args) {
         var path = String((args && args.path) || "");
-        if (!/^\/[a-z0-9\/_-]*$/i.test(path)) return Promise.resolve(text("Path must look like /services/ai-workshops/.", true));
+        if (!/^\/[a-z0-9\/_-]*$/i.test(path)) return Promise.resolve(text("Path must look like /co-build/.", true));
         var md = path === "/" ? "/index.md" : path.replace(/\/$/, "") + ".md";
         return fetch(md).then(function (r) {
           return r.ok ? r.text().then(function (t) { return text(t); }) : text("No page at " + path, true);

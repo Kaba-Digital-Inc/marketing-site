@@ -1,0 +1,70 @@
+---
+import Layout from "@/layouts/Layout.astro";
+import PageHero from "@/components/site/PageHero.astro";
+import FAQ from "@/components/site/FAQ.astro";
+import NewsletterForm from "@/components/NewsletterForm";
+
+const gets = [
+  ["New labs and dates", "When a lab is scheduled, you hear about it first."],
+  ["Tutorials", "Step-by-step guides you can follow at your own pace."],
+  ["Starter releases", "When a new open-source template goes public."],
+];
+const faqs = [
+  {
+    q: "How often will I get an email?",
+    a: "Only when there is something worth sending, such as a new lab, a tutorial, or a new starter. There is no fixed schedule.",
+  },
+  {
+    q: "Can I unsubscribe?",
+    a: "Yes, at any time. Write to us to unsubscribe; any newsletter delivery service we use will also include an unsubscribe link.",
+  },
+  {
+    q: "Do sponsors see my details?",
+    a: "No. Sponsors never receive subscriber details. Any sponsored mention is clearly labelled as one.",
+  },
+];
+---
+
+<Layout
+  title="Newsletter: new AI labs and tutorials"
+  description="Get new hands-on AI labs, tutorials, and open-source starter templates by email. Only when there is something worth sending. Unsubscribe any time."
+>
+  <PageHero
+    kicker="Newsletter"
+    title="A note when it’s ready."
+    lede="Short, practical, and only when there is something worth sending."
+  />
+
+  <section class="py-16 lg:py-24">
+    <div class="shell">
+      <div class="grid gap-12 lg:grid-cols-[1fr_0.9fr] lg:gap-20">
+        <div>
+          <h2 class="font-display text-[22px] font-semibold text-ink">
+            What you get
+          </h2>
+          <dl class="mt-6">
+            {gets.map(([k, v]) => (
+              <div class="grid gap-1.5 py-5 sm:grid-cols-[0.5fr_1.5fr] sm:gap-8">
+                <dt class="text-[16px] font-medium text-ink">{k}</dt>
+                <dd class="text-[15px] leading-relaxed text-ink-soft">{v}</dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+        <div class="panel p-7 sm:p-9">
+          <h2 class="font-display text-[22px] font-semibold text-chalk">
+            Sign up
+          </h2>
+          <p class="mt-2 text-[15px] text-chalk-mute">
+            Sign-up requests go to our team. We confirm by email.
+          </p>
+          <div class="mt-6">
+            <NewsletterForm client:load />
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <FAQ items={faqs} heading="About the newsletter" figure="padlock" />
+</Layout>

@@ -1,0 +1,174 @@
+---
+import Layout from "@/layouts/Layout.astro";
+import PageHero from "@/components/site/PageHero.astro";
+import FAQ from "@/components/site/FAQ.astro";
+import Commitments from "@/components/site/Commitments.astro";
+import StartupApplication from "@/components/StartupApplication";
+import {
+  model,
+  core,
+  advisory,
+  criteria,
+  process,
+  notFor,
+  faqs,
+} from "@/lib/founders";
+import { site } from "@/lib/site";
+---
+
+<Layout
+  title="AI venture co-building for startup founders"
+  description="Selective AI venture partnerships, paid plus equity. See who Kaba Digital Inc. selects, what we build, our founder commitments, and how to apply."
+>
+  <PageHero
+    title="Build AI, together."
+    lede="We co-build with a few startup founders at a time, from seed to Series B. Product thinking, hands-on AI engineering, and a shared stake in what comes next."
+    action={{ label: "Apply to co-build", href: "#apply" }}
+    figure="branches"
+    figureLabel="Isometric branches connecting a shared starting point to separate products"
+  />
+  <nav class="shell page-jumps" aria-label="Founder guide">
+    <a href="#model">The model</a>
+    <a href="#build">What we build</a>
+    <a href="#selection">Who we select</a>
+    <a href="#process">How we work</a>
+    <a href="#commitments">Our commitments</a>
+    <a href="#apply">Apply</a>
+  </nav>
+  <section id="model" class="studio-section bg-panel">
+    <div class="shell split-story">
+      <div>
+        <h2 class="text-title">A stake in the outcome.</h2>
+        <p class="mt-7">
+          We choose a small number of ventures to build alongside. Fees cover
+          the work; equity aligns us with the product’s future.
+        </p>
+      </div>
+      <dl class="space-y-8">
+        {model.map(([title, body]) => (
+          <div>
+            <dt class="text-[28px] mb-3">{title}</dt>
+            <dd>{body}</dd>
+          </div>
+        ))}
+      </dl>
+    </div>
+  </section>
+  <section id="build" class="studio-section shell">
+    <div class="section-head">
+      <h2 class="text-title">The whole AI product.</h2>
+      <p>
+        We build the part the product depends on, then work through the
+        decisions around it: architecture, roadmap, hiring, and how the team
+        will operate it.
+      </p>
+    </div>
+    <div class="split-story">
+      <div>
+        <h3 class="text-[28px] mb-8">What we build</h3>
+        <dl class="space-y-7">
+          {core.map(([title, body]) => (
+            <div>
+              <dt class="text-[24px] mb-2">{title}</dt>
+              <dd>{body}</dd>
+            </div>
+          ))}
+        </dl>
+        <a href="/services/" class="link-underline inline-block mt-8">
+          Explore our AI product engineering ↗
+        </a>
+      </div>
+      <div>
+        <h3 class="text-[28px] mb-8">What we work through</h3>
+        <dl class="space-y-7">
+          {advisory.map(([title, body]) => (
+            <div>
+              <dt class="text-[24px] mb-2">{title}</dt>
+              <dd>{body}</dd>
+            </div>
+          ))}
+        </dl>
+      </div>
+    </div>
+  </section>
+  <section id="selection" class="studio-section bg-panel">
+    <div class="shell split-story">
+      <div>
+        <h2 class="text-title">Who we select.</h2>
+        <p class="mt-7">
+          We invest time, judgment, and engineering in every partnership. We
+          look for a real problem, founders we can work closely with, and a
+          place where our contribution can change the product.
+        </p>
+        <h3 class="text-[28px] mt-10 mb-5">When it is not a fit</h3>
+        <ul class="space-y-3">
+          {notFor.map((item) => (
+            <li>{item}</li>
+          ))}
+        </ul>
+      </div>
+      <dl class="space-y-8">
+        {criteria.map(([title, body]) => (
+          <div>
+            <dt class="text-[24px] mb-3">{title}</dt>
+            <dd>{body}</dd>
+          </div>
+        ))}
+      </dl>
+    </div>
+  </section>
+  <section id="process" class="studio-section shell">
+    <div class="split-story">
+      <div>
+        <h2 class="text-title">From application to partnership.</h2>
+        <p class="mt-7">
+          We start by understanding the people, the product, and the hardest
+          open question. Then we work on a real problem together before making a
+          longer commitment.
+        </p>
+      </div>
+      <ol class="studio-process">
+        {process.map(([title, body]) => (
+          <li>
+            <div>
+              <h3>{title}</h3>
+              <p>{body}</p>
+            </div>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+  <Commitments />
+  <FAQ heading="Questions founders ask" items={faqs} />
+  <section id="apply" class="studio-section bg-panel">
+    <div class="shell split-story">
+      <div>
+        <h2 class="text-title">Tell us what you’re building.</h2>
+        <p class="mt-7">
+          The product, the customer, the traction, and the part AI needs to do
+          well. We read every application and reply by email.
+        </p>
+        <ul class="space-y-3 mt-7">
+          <li>The product and the customer</li>
+          <li>Traction, pilots, and funding so far</li>
+          <li>What AI needs to do, and where you are stuck</li>
+          <li>Your expectations on fees and equity</li>
+        </ul>
+        <p class="mt-6">
+          Prefer to write?{" "}
+          <a class="link-underline" href={`mailto:${site.email}`}>
+            {site.email}
+          </a>
+          .
+        </p>
+        <a class="link-underline inline-block mt-7" href="/technology/">
+          See how we choose our technology ↗
+        </a>
+      </div>
+      <div class="application-panel">
+        <StartupApplication client:visible />
+      </div>
+    </div>
+  </section>
+</Layout>

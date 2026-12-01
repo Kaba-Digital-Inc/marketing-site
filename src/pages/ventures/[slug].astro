@@ -1,0 +1,91 @@
+---
+import Layout from "@/layouts/Layout.astro";
+import CTA from "@/components/site/CTA.astro";
+import { getVentures } from "@/lib/ventures";
+import { render } from "astro:content";
+import { site } from "@/lib/site";
+export async function getStaticPaths() {
+  return (await getVentures()).map((venture) => ({
+    params: { slug: venture.id },
+    props: { venture },
+  }));
+}
+const { venture } = Astro.props;
+const { data } = venture;
+const { Content } = await render(venture);
+const schema = {
+  "@context": "https://schema.org",
+  "@type": "CreativeWork",
+  name: data.title,
+  description: data.description,
+  url: new URL(`/ventures/${venture.id}/`, site.url).href,
+  creator: { "@id": site.url + "/#organization" },
+};
+---
+
+<Layout
+  title={data.title}
+  description={data.description}
+  crumbLabel={data.title}
+  schema={[schema]}
+>
+  <article>
+    <header class="page-hero shell">
+      <nav aria-label="Venture navigation">
+        <a href="/ventures/" class="link-underline">
+          ← Our ventures
+        </a>
+      </nav>
+      <h1 class="text-display mt-5">{data.title}</h1>
+      <p>{data.tagline}</p>
+      <p class="text-ink-mute">
+        {data.status === "live" ? "Live venture" : "In development"} ·{" "}
+        {data.relationship}
+      </p>
+      {data.url && (
+        <a
+          href={data.url}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn-solid mt-8"
+        >
+          Visit the venture ↗
+        </a>
+      )}
+    </header>
+    <figure class="shell">
+      {data.image && (
+        <img
+          src={data.image}
+          alt={data.imageAlt ?? data.title}
+          width="1280"
+          height="800"
+          class="w-full max-h-[800px] object-cover object-top"
+        />
+      )}
+      <figcaption class="text-ink-mute mt-4 text-sm">
+        ClawBuilders.club · Homepage, October 2026
+      </figcaption>
+    </figure>
+    <div class="shell studio-section">
+      <div class="grid gap-16 lg:grid-cols-[1.6fr_1fr]">
+        <div class="prose-kaba max-w-[68ch]">
+          <Content />
+        </div>
+        <aside>
+          <h2 class="text-[28px]">Inside the build</h2>
+          <ul class="mt-6 space-y-3">
+            {data.stack.map((item) => (
+              <li>{item}</li>
+            ))}
+          </ul>
+          <p class="mt-10">Want to understand the way we build?</p>
+          <a href="/co-build/" class="link-underline mt-4 inline-block">
+            Explore co-building ↗
+          </a>
+        </aside>
+      </div>
+    </div>
+  </article>
+  <CTA />
+</Layout>

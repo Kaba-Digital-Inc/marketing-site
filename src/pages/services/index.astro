@@ -1,0 +1,100 @@
+---
+import Layout from "@/layouts/Layout.astro";
+import PageHero from "@/components/site/PageHero.astro";
+import CTA from "@/components/site/CTA.astro";
+import { engineering } from "@/lib/engineering";
+const surrounding = [
+  [
+    "Product and AI strategy",
+    "Choose the problem, the first useful release, and the work that should be bought, connected, or built.",
+  ],
+  [
+    "Full-stack product engineering",
+    "Interface, inference, data, billing, usage metering, and deployment, built as one product.",
+  ],
+  [
+    "Cloud platform and delivery",
+    "Architecture, deployment, migration, performance, and cost choices around the venture’s actual workload.",
+  ],
+  [
+    "Evaluation and operations",
+    "Test sets, tracing, release checks, model changes, incident handling, and a cost per task the team can see.",
+  ],
+  [
+    "Team enablement",
+    "Documentation, runbooks, architecture handover, and practical labs so the capability stays with the venture.",
+  ],
+];
+---
+
+<Layout
+  title="AI product engineering: agents, voice, and retrieval"
+  description="What Kaba Digital Inc. builds into its ventures: AI agents, automation, voice, retrieval, full-stack products, evaluation, and reliable operations."
+>
+  <PageHero
+    title="From idea to product."
+    lede="We bring product design and AI engineering into the same build. The work spans the interface people use, the intelligence behind it, and the systems that keep it running."
+    figure="terminal"
+    action={{ label: "See the partnership model", href: "/co-build/#model" }}
+  />
+  <section class="studio-section shell">
+    <div class="section-head">
+      <h2 class="text-title">The AI at the core.</h2>
+      <p>
+        Explore the engineering behind the products we build and co-build. Each
+        topic has its own approach, use cases, and operating questions.
+      </p>
+    </div>
+    <div class="space-y-5">
+      {engineering.map((topic) => (
+        <a
+          class="note-link grid gap-6 lg:grid-cols-[1fr_1.3fr_auto] items-center"
+          href={`/services/${topic.id}/`}
+        >
+          <h3 class="text-[28px]">
+            {topic.title
+              .replace(" for startup products", "")
+              .replace(" for startups", "")
+              .replace(" for AI products", "")}
+          </h3>
+          <p>{topic.intro}</p>
+          <span class="text-signal">Explore ↗</span>
+        </a>
+      ))}
+    </div>
+  </section>
+  <section class="studio-section bg-panel">
+    <div class="shell split-story">
+      <h2 class="text-title">Everything around the model.</h2>
+      <dl class="space-y-8">
+        {surrounding.map(([title, body]) => (
+          <div>
+            <dt class="text-[28px] mb-3">{title}</dt>
+            <dd>{body}</dd>
+          </div>
+        ))}
+      </dl>
+    </div>
+  </section>
+  <section class="studio-section shell">
+    <div class="split-story">
+      <h2 class="text-title">A complete build.</h2>
+      <div>
+        <p>
+          We scope the task and agree how to measure it. We prove the riskiest
+          part with real examples, build the product in increments, and operate
+          it with evaluation and cost tracking.
+        </p>
+        <p>
+          These capabilities come together inside our own ventures and selected
+          founder partnerships. The fee, equity, scope, responsibilities, and
+          handover are agreed before we start.
+        </p>
+        <a href="/co-build/#process" class="link-underline inline-block mt-7">
+          How the partnership works ↗
+        </a>
+      </div>
+    </div>
+  </section>
+  <CTA label="Apply to co-build" href="/co-build/#apply" />
+</Layout>

@@ -3,7 +3,6 @@ name: "DreamLayer.io"
 kind: "Sponsor"
 tagline: "An AI image agent for characters, environments, items, and UI."
 description: "DreamLayer.io sponsors ClawBuilders and backed the ClawBuilders x DreamLayer.io Game Jam, an agent tournament with free API credits and a prize pool."
-logo: "/partners/dreamlayer.png"
 url: "https://dreamlayer.io/"
 page: true
 order: 2

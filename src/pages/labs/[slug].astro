@@ -1,0 +1,146 @@
+---
+import Layout from "@/layouts/Layout.astro";
+import CTA from "@/components/site/CTA.astro";
+import { getCollection, render } from "astro:content";
+import { getStarters, statusLabel } from "@/lib/labs";
+import { site } from "@/lib/site";
+
+export async function getStaticPaths() {
+  const labs = await getCollection("labs");
+  const starters = await getStarters();
+  return labs.map((lab) => ({
+    params: { slug: lab.id },
+    props: { lab, starter: starters.find((s) => s.id === lab.data.starter) },
+  }));
+}
+
+const { lab, starter } = Astro.props;
+const { data } = lab;
+const { Content } = await render(lab);
+const url = new URL(`/labs/${lab.id}/`, site.url).href;
+
+const schema = {
+  "@context": "https://schema.org",
+  "@type": "Course",
+  name: data.title,
+  description: data.summary,
+  url,
+  provider: { "@id": site.url + "/#organization" },
+  educationalLevel: data.level,
+  timeRequired: data.duration,
+  teaches: data.builds,
+  isAccessibleForFree: false,
+};
+---
+
+<Layout
+  title={data.seoTitle ?? data.title}
+  description={data.summary}
+  schema={[schema]}
+  crumbLabel={data.title}
+>
+  <article class="">
+    <header class="shell pt-14 lg:pt-20">
+      <nav aria-label="Lab navigation">
+        <a href="/labs/" class="link-underline text-[14px] text-ink-mute">
+          ← All labs
+        </a>
+      </nav>
+
+      <h1 class="text-display mt-4 max-w-[24ch] font-display font-semibold text-ink text-balance">
+        {data.displayTitle ?? data.title}
+      </h1>
+      <p class="measure mt-6 text-[19px] leading-relaxed text-ink-soft text-pretty">
+        {data.summary}
+      </p>
+      <dl class="mt-8 flex flex-wrap gap-x-10 gap-y-4 pt-6 text-[14.5px]">
+        <div>
+          <dt class="text-ink-mute">Status</dt>
+          <dd class="mt-1">{statusLabel[data.status]}</dd>
+        </div>
+        <div>
+          <dt class="text-ink-mute">Level</dt>
+          <dd class="mt-1 text-ink">{data.level}</dd>
+        </div>
+        <div>
+          <dt class="text-ink-mute">Length</dt>
+          <dd class="mt-1 text-ink">{data.duration}</dd>
+        </div>
+        <div>
+          <dt class="text-ink-mute">When</dt>
+          <dd class="mt-1 text-ink">{data.when ?? "To be announced"}</dd>
+        </div>
+        {data.place && (
+          <div>
+            <dt class="text-ink-mute">Where</dt>
+            <dd class="mt-1 text-ink">{data.place}</dd>
+          </div>
+        )}
+      </dl>
+      <a href="/newsletter/" class="btn-solid mt-7">
+        Get notified of dates ↗
+      </a>
+    </header>
+
+    <div class="shell pb-16 pt-12 lg:pb-24">
+      <div class="grid gap-12 lg:grid-cols-[1fr_0.5fr] lg:gap-16">
+        <div class="prose-kaba max-w-[68ch]">
+          <Content />
+        </div>
+        <aside class="space-y-8">
+          <div class="pt-5">
+            <p class="label-mono">What you build</p>
+            <ul class="mt-4 space-y-2 text-[15px] leading-relaxed text-ink-soft">
+              {data.builds.map((b) => (
+                <li>{b}</li>
+              ))}
+            </ul>
+          </div>
+          <div class="pt-5">
+            <p class="label-mono">Before you come</p>
+            <ul class="mt-4 space-y-2 text-[15px] leading-relaxed text-ink-soft">
+              {data.prerequisites.map((b) => (
+                <li>{b}</li>
+              ))}
+            </ul>
+          </div>
+          {starter && (
+            <div class="pt-5">
+              <p class="label-mono">Starter template</p>
+              <p class="mt-4 text-[15px] font-medium text-ink">
+                {starter.data.title}
+              </p>
+              <p class="mt-1 text-[14.5px] leading-relaxed text-ink-soft">
+                {starter.data.summary}
+              </p>
+              <p class="mt-3 text-[13.5px] text-ink-mute">
+                {starter.data.repo ? (
+                  <a
+                    href={starter.data.repo}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="link-underline text-ink"
+                  >
+                    View the repository
+                  </a>
+                ) : (
+                  "Repository link appears when it is public."
+                )}{" "}
+                · {starter.data.license} licence
+              </p>
+            </div>
+          )}
+          <div class="pt-5">
+            <a href="/newsletter/" class="btn-solid w-full">
+              Get notified of dates
+            </a>
+            <a href="/workshops/" class="btn-quiet mt-3 w-full">
+              Book it for your team
+            </a>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </article>
+  <CTA />
+</Layout>

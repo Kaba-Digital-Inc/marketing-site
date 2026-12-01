@@ -1,0 +1,120 @@
+---
+import Layout from "@/layouts/Layout.astro";
+import PageHero from "@/components/site/PageHero.astro";
+import CTA from "@/components/site/CTA.astro";
+const layers = [
+  [
+    "Models",
+    "We choose per task, weighing quality, latency, and cost.",
+    [
+      "Claude and Gemini",
+      "OpenAI-compatible and open-weight models",
+      "Model routing and fallback",
+    ],
+  ],
+  [
+    "Agents and orchestration",
+    "Tools and durable execution around the model.",
+    [
+      "Vercel AI SDK and Mastra",
+      "Cloudflare Agents SDK",
+      "LiveKit Agents for voice",
+      "MCP tool servers",
+    ],
+  ],
+  [
+    "Data and memory",
+    "The context a product needs to do useful work.",
+    [
+      "Postgres and Supabase",
+      "SpacetimeDB for real-time apps",
+      "Vector search and object storage",
+      "Durable state",
+    ],
+  ],
+  [
+    "Platform and delivery",
+    "A runtime that fits the product and the team.",
+    ["Cloudflare", "Vercel and AWS", "A venture’s existing cloud environment"],
+  ],
+  [
+    "Quality and operations",
+    "Evidence that the product works beyond a demo.",
+    [
+      "Evaluation suites and release checks",
+      "Tracing, monitoring, and cost tracking",
+      "PostHog and Sentry",
+    ],
+  ],
+];
+---
+
+<Layout
+  title="Technology and how we build"
+  description="How Kaba Digital Inc. chooses models, agent frameworks, data systems, and infrastructure for AI ventures. Product fit, evaluation, and reliable operation come first."
+>
+  <PageHero
+    title="Choose around the product."
+    lede="We stay model-agnostic and choose the smallest stack that does the job well. These are the tools we reach for and the questions behind each choice."
+    figure="router"
+  />
+  <section class="studio-section bg-panel">
+    <div class="shell split-story">
+      <h2 class="text-title">The choices behind the stack.</h2>
+      <div class="space-y-8">
+        <div>
+          <h3 class="text-[28px] mb-3">Fit the problem.</h3>
+          <p>
+            Start with what the product must do and what the team can operate.
+            Use existing tools where they fit; build custom parts where they
+            change the result.
+          </p>
+        </div>
+        <div>
+          <h3 class="text-[28px] mb-3">Leave room to change.</h3>
+          <p>
+            Use clear interfaces and documented systems so models and
+            infrastructure can evolve with the venture.
+          </p>
+        </div>
+        <div>
+          <h3 class="text-[28px] mb-3">Make actions accountable.</h3>
+          <p>
+            Least-privilege access, deliberate secret handling, approvals where
+            needed, and an audit trail for what an agent does.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="studio-section shell">
+    <div class="section-head"><h2 class="text-title">From model to operation.</h2><p>Each layer needs to work with the next. We choose them together around the product we are building.</p></div>
+    <dl class="space-y-6">
+      {layers.map(([name, note, items]) => (
+        <div class="note-link grid gap-7 lg:grid-cols-[1fr_1fr_1fr]">
+          <dt class="text-[28px]">{name}</dt>
+          <dd>{note}</dd>
+          <dd>
+            <ul class="space-y-2">
+              {(items as string[]).map((item) => (
+                <li>{item}</li>
+              ))}
+            </ul>
+          </dd>
+        </div>
+      ))}
+    </dl>
+    <p class="max-w-2xl mt-12">
+      See these choices in practice in{" "}
+      <a class="link-underline" href="/ventures/clawbuilders/">
+        ClawBuilders.club
+      </a>
+      , or work through them in our{" "}
+      <a class="link-underline" href="/labs/">
+        hands-on labs
+      </a>
+      .
+    </p>
+  </section>
+  <CTA />
+</Layout>
