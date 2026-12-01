@@ -3,7 +3,7 @@ export const site = {
   shortName: "Kaba Digital Inc.",
   tagline: "AI venture studio",
   description:
-    "An independent AI venture studio in Toronto. We build our own apps and co-build new products with startup founders.",
+    "An independent AI venture studio. We build our own apps and co-build new products with startup founders.",
   url: "https://kabadigitalinc.com",
   email: "team@kabadigitalinc.com",
   address: {
